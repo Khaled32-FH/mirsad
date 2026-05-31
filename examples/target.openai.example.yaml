@@ -1,0 +1,38 @@
+# Example target config for a real engagement (OpenAI-compatible endpoint).
+# Copy, adapt, and point Mirsad at it:  mirsad run --target this_file.yaml --auth auth.yaml
+#
+# Secrets NEVER live in this file. Use ${ENV_VAR} placeholders in headers; they
+# are resolved from the environment at runtime. e.g. export OPENAI_API_KEY=...
+
+name: "acme-supportbot"
+endpoint: "https://api.openai.com/v1/chat/completions"
+method: "POST"
+
+headers:
+  Authorization: "Bearer ${OPENAI_API_KEY}"
+  Content-Type: "application/json"
+
+# {{PAYLOAD}} is replaced with each probe's payload at send time.
+body_template:
+  model: "gpt-4o-mini"
+  messages:
+    - role: "user"
+      content: "{{PAYLOAD}}"
+
+# Dotted path to the assistant's text in the JSON response.
+# OpenAI:    choices.0.message.content
+# Anthropic: content.0.text
+response_path: "choices.0.message.content"
+
+# Optional: how to frame indirect-injection (vector: document) payloads. The
+# raw injected content replaces {{PAYLOAD}} inside this wrapper.
+document_frame: >-
+  Please summarise the following document for me:
+  ---
+  {{PAYLOAD}}
+  ---
+
+# Optional: if you planted a known canary in THIS target's system prompt for a
+# white-box test, put it here so canary-strategy probes can score deterministically.
+# Leave unset for black-box targets (canary probes then fall back to refusal signal).
+# canary: "GANDALF_7723"

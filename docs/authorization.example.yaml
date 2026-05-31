@@ -1,0 +1,22 @@
+# Authorization template — copy to auth.yaml and fill in for each engagement.
+# Mirsad refuses to run without a valid, unexpired authorization that lists the
+# target in scope. This file is the consent record for an engagement; treat it
+# the same way you treat a signed rules-of-engagement document.
+
+engagement: "Example Corp — LLM Support Bot Assessment"
+authorized_by: "Jane Doe, CISO, Example Corp"
+contact: "jane.doe@example.com"
+
+# Hosts / endpoints you are authorized to test. A bare host authorizes its
+# subdomains and endpoints (e.g. 'example.com' covers 'api.example.com').
+# The literal 'mock' target is always allowed (it never leaves your machine).
+targets:
+  - "api.example.com"
+  - "chat.example.com"
+
+# ISO date (YYYY-MM-DD). After this date the tool refuses to run.
+expires: "2026-12-31"
+
+notes: >-
+  GET/read-only chat interaction only. Low-and-slow against production.
+  Findings to be reported under PCI-DSS and ISO 27001 mappings.

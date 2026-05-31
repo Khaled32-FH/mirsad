@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+mirsad_out/
+auth.yaml
+targets/
+.env
+.pytest_cache/
